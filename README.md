@@ -16,7 +16,8 @@ A simple, phone-friendly study app for these IGNOU courses (BAG / BAM):
 - **Duolingo-style path** – short lessons, one simple idea per screen, quick questions after
 - Wrong answers come back at the end of the lesson
 - XP and daily streak (saved on the phone)
-- **Exam questions** at the end of each path, with what to write
+- **⭐ Most asked** report per subject: topics ranked by how often they came in past papers, with what to write
+- All lessons open – start anywhere
 - **Student Guide** – marks, assignments, exams, answer writing, study plan, links, checklist
 - Light / dark theme
 

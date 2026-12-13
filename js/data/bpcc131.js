@@ -70,7 +70,8 @@ window.CONTENT["BPCC131"] = {
         { e: "💡", h: "Perception", p: ["Your brain <b>understands</b> that input.", "Gives it meaning."], ex: "Sensation: you hear a sound. Perception: \"That's my mother calling me.\"" },
         { q: "Understanding what you hear is…", o: ["Sensation", "Perception", "Attention"], a: 1, why: "Giving meaning = perception." },
         { e: "🎯", h: "Attention", p: ["Choosing what to focus on and ignoring the rest.", "Types: <b>selective</b>, <b>divided</b>, <b>sustained</b>."] },
-        { e: "🧩", h: "Gestalt rules", p: ["We see <b>whole shapes</b>, not pieces.", "Figure–ground, closeness, similarity, closure, continuity."] },
+        { e: "🧩", h: "Laws of perceptual organisation", p: ["(Gestalt laws) We see <b>whole shapes</b>, not pieces:", "<b>Figure–ground</b> – object stands out from background", "<b>Proximity</b> – close things form a group", "<b>Similarity</b> – alike things form a group", "<b>Closure</b> – mind fills gaps", "<b>Continuity</b> – we follow smooth lines"] },
+        { e: "⚖️", h: "What affects perception", p: ["<b>Outside</b>: size, brightness, contrast, movement, repetition, newness.", "<b>Inside</b>: needs, mood, expectation (set), past experience, culture."], ex: "A hungry person notices food shops first." },
         { q: "Seeing a broken circle as a full circle is…", o: ["Closure", "Similarity", "Proximity"], a: 0, why: "Closure = mind fills in the gaps." }
       ]
     },
@@ -122,6 +123,17 @@ window.CONTENT["BPCC131"] = {
       ]
     },
     {
+      id: "l10b", emoji: "🗂️", title: "Memory models",
+      steps: [
+        { e: "🗂️", h: "Information-processing model", p: ["Also called the <b>Atkinson–Shiffrin</b> or multi-store model.", "Memory works like a computer: input → store → output."] },
+        { e: "➡️", h: "How it flows", p: ["Sensory memory → (<b>attention</b>) → short-term memory → (<b>rehearsal</b>) → long-term memory.", "No attention = lost. No rehearsal = forgotten."] },
+        { q: "What moves information from short-term to long-term memory?", o: ["Rehearsal", "Attention", "Decay"], a: 0, why: "Repeating (rehearsal) sends it to long-term memory." },
+        { e: "🛠️", h: "Working memory (Baddeley & Hitch)", p: ["Short-term memory is an active <b>workspace</b> with 4 parts:", "<b>Central executive</b> – the boss", "<b>Phonological loop</b> – sounds and words", "<b>Visuo-spatial sketchpad</b> – pictures and places", "<b>Episodic buffer</b> – joins everything"] },
+        { q: "Repeating a phone number in your head uses the…", o: ["Phonological loop", "Sketchpad", "Episodic buffer"], a: 0, why: "Sounds and words = phonological loop." },
+        { e: "📐", h: "Levels of processing", p: ["<b>Craik & Lockhart</b>: the <b>deeper</b> you think about meaning, the longer you remember.", "Shallow = how it looks. Deep = what it means."] }
+      ]
+    },
+    {
       id: "l11", emoji: "🫥", title: "Forgetting",
       steps: [
         { e: "📉", h: "Forgetting curve", p: ["<b>Ebbinghaus</b> found we forget <b>fast at first</b>, then slower."] },
@@ -140,7 +152,25 @@ window.CONTENT["BPCC131"] = {
         { e: "💛", h: "Intrinsic vs extrinsic", p: ["<b>Intrinsic</b>: you enjoy the work itself.", "<b>Extrinsic</b>: for a reward (money, marks)."] },
         { q: "Reading a novel just for fun is…", o: ["Intrinsic", "Extrinsic", "Biological"], a: 0, why: "Done for its own enjoyment = intrinsic." },
         { e: "🔺", h: "Maslow's pyramid", p: ["Bottom to top:", "1 Body needs → 2 Safety → 3 Love → 4 Respect → 5 <b>Self-actualisation</b> (best version of you)"] },
-        { q: "The top of Maslow's pyramid is…", o: ["Safety", "Esteem", "Self-actualisation"], a: 2, why: "Self-actualisation = reaching your full potential." }
+        { q: "The top of Maslow's pyramid is…", o: ["Safety", "Esteem", "Self-actualisation"], a: 2, why: "Self-actualisation = reaching your full potential." },
+        { e: "🔄", h: "Motivational cycle", p: ["<b>Need</b> → <b>Drive</b> → <b>Action</b> → <b>Goal</b> → <b>Relief</b>"], ex: "Body needs water → you feel thirsty → you look for water → you drink → thirst goes." },
+        { e: "📉", h: "Drive-reduction (Hull)", p: ["A need creates tension (<b>drive</b>).", "We act to <b>reduce</b> that tension and get back to balance."] },
+        { q: "In the cycle, thirst is the…", o: ["Need", "Drive", "Goal"], a: 1, why: "The body's need for water creates the drive called thirst." }
+      ]
+    },
+    {
+      id: "l12b", emoji: "🚧", title: "Frustration & conflict",
+      steps: [
+        { e: "🚧", h: "Frustration", p: ["The feeling when something <b>blocks your goal</b>."], ex: "You reach the exam centre and find you forgot the hall ticket." },
+        { e: "🧱", h: "Sources of frustration", p: ["<b>Environment</b> – traffic, rules, money", "<b>Personal</b> – your own limits", "<b>Social</b> – family or society blocks you"] },
+        { e: "⚔️", h: "Conflict", p: ["Two or more <b>goals pull you</b> in different directions at once.", "Frustration = <b>one</b> goal blocked. Conflict = <b>choosing</b> between goals."] },
+        { q: "Forgetting your hall ticket gives…", o: ["Frustration", "Conflict", "Insight"], a: 0, why: "A goal is blocked = frustration." },
+        { e: "😃😃", h: "1. Approach–approach", p: ["Two <b>good</b> options, pick one.", "Movie or cricket match? Easiest to solve."] },
+        { e: "😖😖", h: "2. Avoidance–avoidance", p: ["Two <b>bad</b> options, must pick one.", "Study boring subject or fail?"] },
+        { e: "😃😖", h: "3. Approach–avoidance", p: ["<b>One</b> option, good and bad together.", "Good job, but far from home."] },
+        { e: "🔀", h: "4. Double approach–avoidance", p: ["<b>Two</b> options, each good and bad.", "Job A: high pay, long hours. Job B: low pay, near home."] },
+        { q: "Must choose between an injection or staying sick. This is…", o: ["Approach–approach", "Avoidance–avoidance", "Approach–avoidance"], a: 1, why: "Both choices are unpleasant." },
+        { q: "One cake that is tasty but fattening is…", o: ["Approach–avoidance", "Approach–approach", "Avoidance–avoidance"], a: 0, why: "One goal with both good and bad sides." }
       ]
     },
     {
@@ -151,7 +181,9 @@ window.CONTENT["BPCC131"] = {
         { q: "Feeling low all day for no clear reason is a…", o: ["Mood", "Emotion", "Reflex"], a: 0, why: "Long, mild, no clear cause = mood." },
         { e: "🐻", h: "Theories", p: ["<b>James–Lange</b>: body first, then emotion (I shake, so I'm scared).", "<b>Cannon–Bard</b>: both at the same time.", "<b>Schachter–Singer</b>: body + the label we give it."] },
         { q: "\"I'm scared because I'm trembling\" is…", o: ["Cannon–Bard", "James–Lange", "Schachter–Singer"], a: 1, why: "Body reaction comes first = James–Lange." },
-        { e: "😮", h: "6 basic emotions (Ekman)", p: ["Happy, sad, fear, anger, surprise, disgust."] }
+        { e: "😮", h: "6 basic emotions (Ekman)", p: ["Happy, sad, fear, anger, surprise, disgust."] },
+        { e: "🛟", h: "Why we have emotions", p: ["<b>Survival</b> – fear makes us run from danger.", "<b>Communication</b> – faces show others how we feel.", "<b>Decisions</b> and <b>motivation</b> – they push us to act.", "<b>Bonding</b> – love and trust build relationships."] },
+        { q: "Fear helping you run from a snake shows which function?", o: ["Survival", "Communication", "Bonding"], a: 0, why: "Emotions help us survive danger." }
       ]
     },
     {
@@ -161,6 +193,9 @@ window.CONTENT["BPCC131"] = {
         { e: "🅖", h: "Spearman: two factors", p: ["<b>g</b> = general ability, used in everything.", "<b>s</b> = specific abilities (maths, music…)."] },
         { q: "Spearman's 'g' means…", o: ["General ability", "Group ability", "Gifted"], a: 0, why: "g = general intelligence." },
         { e: "🌈", h: "Gardner: 8 intelligences", p: ["Language, logic-maths, space, music, body, people, self, nature."] },
+        { e: "💧", h: "Cattell: fluid & crystallised", p: ["<b>Fluid</b> – solving new problems fast.", "<b>Crystallised</b> – knowledge you've collected (words, facts)."] },
+        { e: "🧬", h: "Nature vs nurture", p: ["<b>Nature</b> = genes. <b>Nurture</b> = home, school, food, culture.", "Twin and adoption studies show <b>both</b> matter."] },
+        { q: "Your vocabulary is mostly…", o: ["Fluid intelligence", "Crystallised intelligence", "Emotional intelligence"], a: 1, why: "Collected knowledge = crystallised." },
         { e: "🔺", h: "Sternberg: 3 types", p: ["<b>Analytical</b> (exam smart), <b>creative</b>, <b>practical</b> (street smart)."] },
         { e: "🧮", h: "IQ", p: ["IQ = (Mental age ÷ Real age) × 100"], ex: "Mental age 12, real age 10 → 12 ÷ 10 × 100 = 120." },
         { q: "Mental age 8, real age 10. IQ = ?", o: ["80", "100", "125"], a: 0, why: "8 ÷ 10 × 100 = 80." }
@@ -173,7 +208,10 @@ window.CONTENT["BPCC131"] = {
         { e: "🧊", h: "Freud: 3 parts", p: ["<b>Id</b> – wants pleasure now", "<b>Ego</b> – thinks about reality", "<b>Superego</b> – right and wrong"] },
         { q: "\"Eat the whole cake now!\" comes from the…", o: ["Id", "Ego", "Superego"], a: 0, why: "Id wants pleasure immediately." },
         { e: "🌌", h: "Jung: analytical psychology", p: ["<b>Collective unconscious</b> – memories all humans share.", "<b>Archetypes</b> – shared images: persona (mask), shadow (dark side).", "Gave us <b>introvert</b> and <b>extrovert</b>."] },
-        { q: "Introvert and extrovert came from…", o: ["Jung", "Freud", "Skinner"], a: 0, why: "Carl Jung." }
+        { q: "Introvert and extrovert came from…", o: ["Jung", "Freud", "Skinner"], a: 0, why: "Carl Jung." },
+        { e: "👶", h: "Freud: 5 psychosexual stages", p: ["<b>Oral</b> (0–1) → <b>Anal</b> (1–3) → <b>Phallic</b> (3–6) → <b>Latency</b> (6–12) → <b>Genital</b> (teens on)"] },
+        { e: "👥", h: "Neo-Freudians", p: ["Followed Freud but gave more weight to <b>society</b>:", "<b>Adler</b> – inferiority complex", "<b>Horney</b> – basic anxiety", "<b>Erikson</b> – 8 psychosocial stages"] },
+        { q: "\"Inferiority complex\" is linked to…", o: ["Adler", "Horney", "Erikson"], a: 0, why: "Alfred Adler." }
       ]
     },
     {
@@ -188,18 +226,86 @@ window.CONTENT["BPCC131"] = {
       ]
     }
   ],
-  // Exam practice: question + what to write
-  examQs: [
-    { q: "Define Psychology. Describe its main subfields. (3+7)", pts: ["Definition: study of behaviour and mind", "Origin of word, goals", "6–8 branches, 1–2 lines each with an example"] },
-    { q: "Define research design. Describe three types of research methods. (2+8)", pts: ["Research design = plan of the study", "Experimental (IV, DV, groups)", "Correlational (+/–, not cause)", "Descriptive: observation, survey, case study"] },
-    { q: "Describe depth perception with monocular and binocular cues.", pts: ["What depth perception is", "Monocular cues with examples", "Binocular cues: retinal disparity, convergence", "Small diagram of railway lines helps"] },
-    { q: "Discuss errors in perception with focus on illusions.", pts: ["Illusion definition", "Müller-Lyer, Ponzo, moon illusion", "Illusion vs hallucination", "Why illusions happen (past experience, cues)"] },
-    { q: "Differentiate between sensation and perception.", pts: ["Make a table: meaning, physical vs mental, passive vs active, example"] },
-    { q: "Explain classical conditioning.", pts: ["Pavlov's experiment step by step", "UCS, UCR, CS, CR", "Extinction, recovery, generalisation", "Daily-life example"] },
-    { q: "Short notes: latent learning; episodic memory.", pts: ["Latent: Tolman, rats, cognitive map", "Episodic: personal events, time and place, example"] },
-    { q: "Differentiate emotion, mood and feeling.", pts: ["Table: length, strength, cause, example"] },
-    { q: "Explain Spearman's theory. How is intelligence assessed?", pts: ["g and s factors with examples", "IQ formula", "Binet, Wechsler; verbal / non-verbal tests"] },
-    { q: "Describe Jung's analytical psychology.", pts: ["Personal and collective unconscious", "Archetypes", "Introvert / extrovert"] },
-    { q: "Explain the Indian approach to personality.", pts: ["Triguna: sattva, rajas, tamas", "Source: Samkhya, Gita", "Tridosha (vata, pitta, kapha) – short"] }
+  // Most-asked report, counted from 7 TEE papers:
+  // Dec 2022, Jun 2023, Dec 2023, Jun 2024, Jun 2025, Dec 2025, Jun 2026 (Dec 2024 not available online).
+  papers: 7,
+  repeats: [
+    { t: "Define psychology + subfields / schools / as a science", n: 5, y: "D22 J23 J24 J25 D25",
+      q: "Define psychology and describe its subfields. (3+7)",
+      pts: ["Definition: study of behaviour and mental processes", "Why it is a science (method, proof)", "6–8 subfields with one line each", "If asked schools: structuralism → cognitive"] },
+    { t: "Gardner's theory of multiple intelligences", n: 4, y: "D22 D23 D25 J26",
+      q: "Write a short note on Gardner's theory of intelligence. (5)",
+      pts: ["Name the 8 intelligences with one example each", "Point: intelligence is not one thing (vs Spearman's g)"] },
+    { t: "Laws of perceptual organisation (Gestalt)", n: 3, y: "D22 J25 D25",
+      q: "Describe the laws of perceptual organisation. (10)",
+      pts: ["Gestalt idea: whole > parts", "Figure–ground, proximity, similarity, closure, continuity, simplicity", "Small drawing for each law"] },
+    { t: "Principles of classical conditioning", n: 3, y: "D22 J25 D25",
+      q: "Explain the principles of classical conditioning.",
+      pts: ["Pavlov's experiment step by step", "UCS, UCR, CS, CR", "Extinction, spontaneous recovery, generalisation, discrimination"] },
+    { t: "Information-processing model of memory", n: 3, y: "J25 D25 J26",
+      q: "Write a short note on the information-processing model. (5)",
+      pts: ["Atkinson–Shiffrin: sensory → STM → LTM", "Attention and rehearsal move information", "Flow diagram"] },
+    { t: "Working memory / integrative model", n: 3, y: "D23 J24 J26",
+      q: "Explain the integrative model of working memory.",
+      pts: ["Baddeley & Hitch", "Central executive, phonological loop, sketchpad, episodic buffer", "Box diagram"] },
+    { t: "Hierarchical model of motivation (Maslow)", n: 3, y: "J23 J24 D25",
+      q: "Explain the hierarchical model of motivation.",
+      pts: ["Pyramid drawing, 5 levels bottom to top", "Lower needs first, then higher", "Deficiency vs growth needs"] },
+    { t: "Frustration and conflict (types of conflict)", n: 3, y: "D22 D23 J26",
+      q: "Differentiate frustration and conflict. Describe types of conflict. (4+6)",
+      pts: ["Frustration = goal blocked; conflict = goals clash", "4 types with daily examples", "Small table for the difference"] },
+    { t: "Nature and types of emotion", n: 3, y: "J23 J24 D25",
+      q: "Discuss the nature of emotion and its types.",
+      pts: ["3 parts: body, expression, feeling", "Basic emotions (Ekman)", "Primary vs secondary emotions"] },
+    { t: "Research methods (experimental, correlation, research design)", n: 3, y: "D22 D23 J26",
+      q: "Define research design. Describe three types of research methods. (2+8)",
+      pts: ["Research design = plan of study", "Experimental: IV, DV, groups", "Correlational: + / –, not cause", "Descriptive: observation, survey, case study"] },
+    { t: "Drive-reduction model of motivation", n: 2, y: "J24 D25",
+      q: "Explain the drive-reduction model.",
+      pts: ["Hull: need → drive → action → reduced drive", "Homeostasis (body balance)", "Limits: doesn't explain curiosity"] },
+    { t: "Nature and types of motivation", n: 2, y: "D22 J25",
+      q: "Describe the nature and types of motivation.",
+      pts: ["Definition", "Biological vs social; intrinsic vs extrinsic", "Motivational cycle"] },
+    { t: "Theories of emotion (James–Lange, Cannon–Bard, Schachter–Singer)", n: 2, y: "D23 J26",
+      q: "Describe the James–Lange and Cannon–Bard theories. (4+6)",
+      pts: ["Each theory as a small arrow chart", "Example: seeing a snake", "One criticism each"] },
+    { t: "Functions of emotion", n: 2, y: "J25 D25",
+      q: "Explain the functions of emotions.",
+      pts: ["Survival, communication, decisions, motivation, bonding – one example each"] },
+    { t: "Freud's theory of personality", n: 2, y: "D22 D25",
+      q: "Explain Freud's theory and the five psychosexual stages. (4+6)",
+      pts: ["Id, ego, superego", "Levels of mind", "Oral, anal, phallic, latency, genital with ages"] },
+    { t: "Trait approach to personality", n: 2, y: "D23 J26",
+      q: "Describe the trait theories of personality.",
+      pts: ["Allport (cardinal, central, secondary)", "Cattell (16 factors)", "Eysenck (3 dimensions)", "Big Five (OCEAN)"] },
+    { t: "Sensation vs perception", n: 2, y: "D22 D23",
+      q: "Differentiate between sensation and perception.",
+      pts: ["Table: meaning, physical vs mental, passive vs active, example"] },
+    { t: "Factors affecting perception", n: 2, y: "J23 D25",
+      q: "Discuss the factors that affect perception.",
+      pts: ["Outside: size, intensity, contrast, movement, repetition, novelty", "Inside: needs, set, past experience, culture"] },
+    { t: "Illusions (errors in perception)", n: 2, y: "J24 J26",
+      q: "Discuss errors in perception focusing on illusions.",
+      pts: ["Definition, illusion vs hallucination", "Müller-Lyer, Ponzo, moon illusion with drawings"] },
+    { t: "Bandura's social learning theory", n: 2, y: "J23 J24",
+      q: "Discuss Bandura's social learning theory.",
+      pts: ["Bobo doll study", "Attention, retention, reproduction, motivation"] },
+    { t: "Cognitive learning", n: 2, y: "D22 J23",
+      q: "Short note on cognitive learning.",
+      pts: ["Learning by thinking, not just reward", "Tolman (latent learning), Köhler (insight)"] },
+    { t: "Nature–nurture debate on intelligence", n: 2, y: "J23 J24",
+      q: "Define intelligence and discuss the nature–nurture debate. (3+7)",
+      pts: ["Genes vs environment", "Twin and adoption studies", "Conclusion: both interact"] },
+    { t: "Forgetting and improving memory", n: 2, y: "J25 D25",
+      q: "Causes of forgetting and techniques to improve memory. (5+5)",
+      pts: ["Decay, interference, retrieval failure, repression", "Rehearsal, chunking, mnemonics, spaced practice"] }
+  ],
+  once: [
+    "Depth perception (J26)", "Movement perception (J24)", "Stages of perception (D23)",
+    "Types of learning / strategies in learning (J24, D23)", "Sensory memory (J24)", "Any two theories of memory (J23)",
+    "Motivational cycle (J23)", "Biogenic motives (J26)", "Emotion vs feeling vs mood (D23)", "Measuring emotions (J25)",
+    "Neo-Freudians (J23)", "Humanistic approach (J25)", "Personality assessment (J24)",
+    "Cattell's theory (J26)", "Wechsler scales (D23)", "Group tests (D25)", "Non-cognitive intelligence (D22)",
+    "Development of psychology in India (D23)"
   ]
 };

@@ -68,22 +68,17 @@
     const d = state.done[code] || {};
     const current = c.lessons.findIndex(l => !d[l.id]);
     const offsets = [0, 60, 90, 60, 0, -60, -90, -60];
-    let html = `<div class="exam-pill">📝 Exam: ${esc(c.exam)}</div><div class="path">`;
+    let html = `<a class="report-btn" href="#/x/${code}">⭐ Most asked exam questions<span>From ${c.papers} past papers ›</span></a>
+      <div class="path">`;
     c.lessons.forEach((l, i) => {
-      const st = d[l.id] ? "done" : (i === current ? "now" : "locked");
+      const st = d[l.id] ? "done" : (i === current ? "now" : "open");
       html += `<div class="node-wrap" style="transform:translateX(${offsets[i % 8]}px)">
         ${st === "now" ? `<div class="start">START</div>` : ""}
-        <button class="node ${st}" data-i="${i}">${st === "done" ? "✓" : st === "locked" ? "🔒" : l.emoji}</button>
+        <a class="node ${st}" href="#/l/${code}/${i}">${st === "done" ? "✓" : l.emoji}</a>
         <div class="node-label">${esc(l.title)}</div></div>`;
     });
-    html += `<div class="node-wrap"><a class="node exam" href="#/x/${code}">📝</a>
-      <div class="node-label">Exam questions</div></div></div>`;
+    html += `</div>`;
     app.innerHTML = html;
-    app.querySelectorAll(".node[data-i]").forEach(b => b.onclick = () => {
-      const i = +b.dataset.i;
-      if (b.classList.contains("locked") && !confirm("Skip ahead to this lesson?")) return;
-      location.hash = `#/l/${code}/${i}`;
-    });
     const now = app.querySelector(".node.now");
     if (now) now.scrollIntoView({ block: "center" });
   }
@@ -169,14 +164,21 @@
     step();
   }
 
-  // ---------- Exam questions ----------
+  // ---------- Most-asked report ----------
   function renderExam(code) {
     const c = window.CONTENT[code]; if (!c) return renderHome();
-    chrome("home", "Exam questions", true);
-    app.innerHTML = `<p class="small">Try writing the answer on paper first. Then tap to see what to include.</p>` +
-      c.examQs.map((x, i) => `<details class="card"><summary><b>${i + 1}.</b> ${esc(x.q)}</summary>
-        <ul>${x.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`).join("") +
-      `<a class="btn ghost full" href="#/g/write">How to write an answer →</a>`;
+    chrome("home", "Most asked", true);
+    app.innerHTML = `<h2>⭐ Most asked questions</h2>
+      <p class="small">Counted from ${c.papers} past exam papers (Dec 2022 – Jun 2026). Highest first. Tap to see what to write.</p>` +
+      c.repeats.map((r, i) => `<details class="rep">
+        <summary><div class="rank">${i + 1}</div><div class="grow"><div class="rt">${esc(r.t)}</div>
+          <div class="dots">${"●".repeat(r.n)}<span>${"●".repeat(c.papers - r.n)}</span> <b>${r.n}/${c.papers} papers</b></div></div></summary>
+        <div class="rep-body"><div class="small">Asked in: ${esc(r.y)}</div>
+          <div class="sample">“${esc(r.q)}”</div>
+          <div class="small"><b>Write about:</b></div><ul>${r.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></details>`).join("") +
+      `<h3 style="margin-top:24px">Asked once</h3><div class="once">${c.once.map(o => `<span>${esc(o)}</span>`).join("")}</div>
+      <p class="small">D = December, J = June, 22 = 2022. The Dec 2024 paper was not available online.</p>
+      <a class="btn ghost full" href="#/g/write">How to write an answer →</a>`;
   }
 
   // ---------- Student guide ----------
