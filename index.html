@@ -3,26 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1f3a5f">
+  <meta name="theme-color" content="#ffffff">
   <title>TETE Learning – IGNOU Study App</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="topbar">
-    <button id="backBtn" class="icon-btn" aria-label="Back" hidden>&larr;</button>
-    <h1 id="pageTitle">TETE Learning</h1>
-    <button id="themeBtn" class="icon-btn" aria-label="Switch theme">🌓</button>
-  </header>
-
+  <header class="topbar" id="topbar"></header>
   <main id="app"></main>
-
-  <nav class="bottomnav">
-    <a href="#/" data-tab="home">📚<span>Subjects</span></a>
+  <nav class="bottomnav" id="bottomnav">
+    <a href="#/" data-tab="home">📚<span>Learn</span></a>
     <a href="#/student" data-tab="student">🎓<span>Student</span></a>
-    <a href="#/progress" data-tab="progress">📈<span>Progress</span></a>
   </nav>
 
-  <!-- Data files: one per subject. Add new subjects in later stages here. -->
+  <!-- Data: one file per subject. Later stages add more script lines here. -->
   <script src="js/data/subjects.js"></script>
   <script src="js/data/student-guide.js"></script>
   <script src="js/data/bpcc131.js"></script>

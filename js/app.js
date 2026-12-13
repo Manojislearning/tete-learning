@@ -1,202 +1,217 @@
-// TETE Learning – simple hash-router app. No build step, works on GitHub Pages.
+// TETE Learning – Duolingo-style IGNOU study app. No build step.
 (function () {
   const app = document.getElementById("app");
-  const titleEl = document.getElementById("pageTitle");
-  const backBtn = document.getElementById("backBtn");
+  const topbar = document.getElementById("topbar");
+  const nav = document.getElementById("bottomnav");
 
-  // ---------- saved progress (on this phone/browser only) ----------
-  const KEY = "tete-learning-v1";
-  let state = { done: {}, quiz: {}, checklist: {}, dark: false };
+  // ---------- saved progress (this phone only) ----------
+  const KEY = "tete-learning-v2";
+  let state = { done: {}, xp: 0, streak: 0, lastDay: "", checklist: {}, dark: false };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   if (state.dark) document.body.classList.add("dark");
-  document.getElementById("themeBtn").onclick = () => {
-    state.dark = !state.dark;
-    document.body.classList.toggle("dark", state.dark);
-    save();
-  };
-  backBtn.onclick = () => history.back();
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dayStr = d => d.toISOString().slice(0, 10);
 
-  function subjectProgress(code) {
-    const c = window.CONTENT[code];
-    if (!c) return 0;
-    const d = state.done[code] || {};
-    return Math.round(c.topics.filter(t => d[t.id]).length / c.topics.length * 100);
+  function liveStreak() {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    return (state.lastDay === dayStr(new Date()) || state.lastDay === dayStr(y)) ? state.streak : 0;
   }
 
-  function setNav(tab, title, showBack) {
-    titleEl.textContent = title;
-    backBtn.hidden = !showBack;
-    document.querySelectorAll(".bottomnav a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
+  function chrome(tab, title, back) {
+    topbar.hidden = false; nav.hidden = false; document.body.classList.remove("in-lesson");
+    topbar.innerHTML = `
+      ${back ? `<button class="icon-btn" onclick="history.back()" aria-label="Back">←</button>` : ""}
+      <h1>${esc(title)}</h1>
+      <span class="stat">🔥 ${liveStreak()}</span>
+      <span class="stat">⭐ ${state.xp}</span>
+      <button class="icon-btn" id="themeBtn" aria-label="Theme">🌓</button>`;
+    document.getElementById("themeBtn").onclick = () => {
+      state.dark = !state.dark; document.body.classList.toggle("dark", state.dark); save();
+    };
+    nav.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
     window.scrollTo(0, 0);
   }
 
+  const doneCount = code => {
+    const c = window.CONTENT[code]; const d = state.done[code] || {};
+    return c ? c.lessons.filter(l => d[l.id]).length : 0;
+  };
+
   // ---------- Home ----------
   function renderHome() {
-    setNav("home", "TETE Learning", false);
-    let html = `<p class="muted">Your IGNOU courses. Tap a subject to study. New subjects are added stage by stage.</p>`;
+    chrome("home", "TETE Learning", false);
+    let html = `<h2 class="hello">What do you want to learn?</h2>`;
+    const soon = [];
     window.SUBJECTS.forEach(s => {
-      const ready = !!window.CONTENT[s.code];
-      const p = subjectProgress(s.code);
-      html += ready
-        ? `<a class="card" href="#/subject/${s.code}/learn">
-             <div class="code">${s.code} · ${s.type}</div>
-             <div class="title">${esc(s.name)}</div>
-             <div class="muted">${p}% topics done</div>
-             <div class="bar"><div style="width:${p}%"></div></div>
-           </a>`
-        : `<div class="card">
-             <div class="code">${s.code} · ${s.type}</div>
-             <div class="title">${esc(s.name)}</div>
-             <span class="tag soon">Coming in Stage ${s.stage}</span>
-           </div>`;
+      const c = window.CONTENT[s.code];
+      if (!c) { soon.push(s); return; }
+      const n = doneCount(s.code), t = c.lessons.length;
+      html += `<a class="subject" href="#/s/${s.code}">
+        <div class="big">${c.emoji}</div>
+        <div class="grow"><div class="sname">${esc(s.name)}</div>
+        <div class="small">${s.code} · ${n}/${t} lessons</div>
+        <div class="bar"><div style="width:${n / t * 100}%"></div></div></div>
+        <div class="go">›</div></a>`;
     });
-    html += `<a class="card" href="#/student"><div class="title">🎓 New here? Read the Student Guide</div>
-             <div class="muted">Marks, assignments, exams, answer writing, checklist.</div></a>`;
+    if (soon.length) html += `<h3 class="small" style="margin-top:22px">🔒 COMING SOON</h3><div class="soon-box">
+      ${soon.map(s => `<div>${esc(s.name)}</div>`).join("")}</div>`;
     app.innerHTML = html;
   }
 
-  // ---------- Subject ----------
-  function renderSubject(code, view) {
-    const s = window.SUBJECTS.find(x => x.code === code);
-    const c = window.CONTENT[code];
+  // ---------- Lesson path ----------
+  function renderPath(code) {
+    const s = window.SUBJECTS.find(x => x.code === code), c = window.CONTENT[code];
     if (!s || !c) return renderHome();
-    setNav("home", s.code, true);
-
-    const tabs = [["learn", "📖 Learn"], ["practice", "📝 Exam Qs"], ["quiz", "✅ Quiz"], ["cards", "🃏 Flashcards"]];
-    let html = `<div class="code">${s.code}</div><h2>${esc(s.name)}</h2>
-      <div class="tabs">${tabs.map(([k, l]) => `<button class="${k === view ? "active" : ""}" data-go="${k}">${l}</button>`).join("")}</div>
-      <div id="view"></div>`;
+    chrome("home", s.name, true);
+    const d = state.done[code] || {};
+    const current = c.lessons.findIndex(l => !d[l.id]);
+    const offsets = [0, 60, 90, 60, 0, -60, -90, -60];
+    let html = `<div class="exam-pill">📝 Exam: ${esc(c.exam)}</div><div class="path">`;
+    c.lessons.forEach((l, i) => {
+      const st = d[l.id] ? "done" : (i === current ? "now" : "locked");
+      html += `<div class="node-wrap" style="transform:translateX(${offsets[i % 8]}px)">
+        ${st === "now" ? `<div class="start">START</div>` : ""}
+        <button class="node ${st}" data-i="${i}">${st === "done" ? "✓" : st === "locked" ? "🔒" : l.emoji}</button>
+        <div class="node-label">${esc(l.title)}</div></div>`;
+    });
+    html += `<div class="node-wrap"><a class="node exam" href="#/x/${code}">📝</a>
+      <div class="node-label">Exam questions</div></div></div>`;
     app.innerHTML = html;
-    app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => location.hash = `#/subject/${code}/${b.dataset.go}`);
-    const v = document.getElementById("view");
-    ({ learn: viewLearn, practice: viewPractice, quiz: viewQuiz, cards: viewCards }[view] || viewLearn)(v, code, c);
-  }
-
-  function viewLearn(v, code, c) {
-    const d = state.done[code] = state.done[code] || {};
-    let html = `<div class="note">${esc(c.exam)}</div>`;
-    c.topics.forEach(t => {
-      html += `<details class="topic"><summary>${esc(t.title)}<span class="done-mark">${d[t.id] ? "✅" : "⬜"}</span></summary>
-        <div class="body"><ul>${t.points.map(p => `<li>${p}</li>`).join("")}</ul>
-        <button class="btn ${d[t.id] ? "ghost" : ""}" data-topic="${t.id}">${d[t.id] ? "Mark as not done" : "Mark as done"}</button></div></details>`;
+    app.querySelectorAll(".node[data-i]").forEach(b => b.onclick = () => {
+      const i = +b.dataset.i;
+      if (b.classList.contains("locked") && !confirm("Skip ahead to this lesson?")) return;
+      location.hash = `#/l/${code}/${i}`;
     });
-    html += `<p class="muted">Tip: read the unit in your IGNOU block first, then use these notes to revise.</p>`;
-    v.innerHTML = html;
-    v.querySelectorAll("[data-topic]").forEach(b => b.onclick = () => {
-      const id = b.dataset.topic;
-      d[id] = !d[id]; save();
-      const det = b.closest("details");
-      det.querySelector(".done-mark").textContent = d[id] ? "✅" : "⬜";
-      b.textContent = d[id] ? "Mark as not done" : "Mark as done";
-      b.classList.toggle("ghost", d[id]);
-    });
+    const now = app.querySelector(".node.now");
+    if (now) now.scrollIntoView({ block: "center" });
   }
 
-  function viewPractice(v, code, c) {
-    v.innerHTML = `<div class="note">Questions in the style of previous TEE papers. Write the answer on paper in ~300 words, then check with the Learn notes.</div>
-      <div class="card"><ol>${c.practice.map(q => `<li>${esc(q)}</li>`).join("")}</ol></div>
-      <a class="btn ghost full" href="#/student/writing" style="text-align:center;text-decoration:none">How to write an answer →</a>`;
-  }
+  // ---------- Lesson player ----------
+  function renderLesson(code, idx) {
+    const c = window.CONTENT[code]; const lesson = c && c.lessons[idx];
+    if (!lesson) return renderHome();
+    topbar.hidden = true; nav.hidden = true; document.body.classList.add("in-lesson");
+    const queue = lesson.steps.slice();
+    const total = queue.length;
+    let pos = 0, correct = 0, asked = 0;
 
-  function viewQuiz(v, code, c) {
-    const qs = c.quiz.slice().sort(() => Math.random() - 0.5);
-    let i = 0, score = 0;
-    function show() {
-      if (i >= qs.length) {
-        const best = Math.max(state.quiz[code] || 0, score);
-        state.quiz[code] = best; save();
-        v.innerHTML = `<div class="card" style="text-align:center"><h2>Score: ${score} / ${qs.length}</h2>
-          <div class="muted">Best: ${best} / ${qs.length}</div>
-          <button class="btn" id="again">Try again</button></div>`;
-        document.getElementById("again").onclick = () => viewQuiz(v, code, c);
-        return;
-      }
-      const q = qs[i];
-      v.innerHTML = `<div class="card"><div class="muted">Question ${i + 1} of ${qs.length} · Score ${score}</div>
-        <div class="title">${esc(q.q)}</div>
-        ${q.o.map((o, k) => `<button class="option" data-k="${k}">${esc(o)}</button>`).join("")}
-        <div id="after"></div></div>`;
-      v.querySelectorAll(".option").forEach(b => b.onclick = () => {
-        const k = +b.dataset.k;
-        v.querySelectorAll(".option").forEach(x => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
-        if (k === q.a) score++; else b.classList.add("wrong");
-        document.getElementById("after").innerHTML = `<div class="explain">${k === q.a ? "✅ Correct." : "❌ Not quite."} ${esc(q.e)}</div>
-          <button class="btn full" id="next">Next</button>`;
-        document.getElementById("next").onclick = () => { i++; show(); };
+    function frame(inner, footer) {
+      app.innerHTML = `<div class="lesson">
+        <div class="lesson-top"><button class="icon-btn dark-x" id="quit">✕</button>
+          <div class="bar thick grow"><div style="width:${Math.min(pos / total, 1) * 100}%"></div></div></div>
+        <div class="lesson-body">${inner}</div>
+        <div class="footer" id="footer">${footer}</div></div>`;
+      window.scrollTo(0, 0);
+      document.getElementById("quit").onclick = () => {
+        if (confirm("Quit this lesson? Progress in this lesson will be lost.")) location.hash = `#/s/${code}`;
+      };
+    }
+
+    function step() {
+      if (pos >= queue.length) return finish();
+      const st = queue[pos];
+      if (st.q) return question(st);
+      frame(`<div class="learn"><div class="learn-emoji">${st.e}</div><h2>${st.h}</h2>
+          ${st.p.map(x => `<p>${x}</p>`).join("")}
+          ${st.ex ? `<div class="example"><b>Example:</b> ${st.ex}</div>` : ""}</div>`,
+        `<button class="btn full" id="next">Continue</button>`);
+      document.getElementById("next").onclick = () => { pos++; step(); };
+    }
+
+    function question(st) {
+      let pick = null;
+      frame(`<div class="qlabel">Choose the right answer</div><h2>${st.q}</h2>
+          <div>${st.o.map((o, k) => `<button class="option" data-k="${k}">${o}</button>`).join("")}</div>`,
+        `<button class="btn full" id="check" disabled>Check</button>`);
+      const opts = app.querySelectorAll(".option");
+      opts.forEach(b => b.onclick = () => {
+        opts.forEach(x => x.classList.remove("picked")); b.classList.add("picked");
+        pick = +b.dataset.k; document.getElementById("check").disabled = false;
       });
+      document.getElementById("check").onclick = () => {
+        asked++;
+        const ok = pick === st.a;
+        opts.forEach(x => { x.disabled = true; if (+x.dataset.k === st.a) x.classList.add("right"); });
+        if (ok) correct++; else { opts[pick].classList.add("wrong"); queue.push(st); }
+        const f = document.getElementById("footer");
+        f.className = "footer " + (ok ? "good" : "bad");
+        f.innerHTML = `<div class="verdict">${ok ? "✅ Correct!" : "❌ Not quite"}</div>
+          <div class="why">${st.why}${ok ? "" : " <i>(You'll see this again.)</i>"}</div>
+          <button class="btn full ${ok ? "" : "red"}" id="next">Continue</button>`;
+        document.getElementById("next").onclick = () => { pos++; step(); };
+      };
     }
-    show();
+
+    function finish() {
+      const first = !(state.done[code] || {})[lesson.id];
+      const gained = 10 + correct;
+      state.xp += gained;
+      (state.done[code] = state.done[code] || {})[lesson.id] = true;
+      const today = dayStr(new Date());
+      if (state.lastDay !== today) { state.streak = liveStreak() + 1; state.lastDay = today; }
+      save();
+      const acc = asked ? Math.round(correct / asked * 100) : 100;
+      app.innerHTML = `<div class="lesson"><div class="lesson-body center">
+        <div class="learn-emoji">🎉</div><h2>Lesson complete!</h2>
+        <div class="results">
+          <div class="res"><div class="rn">+${gained}</div><div class="small">XP</div></div>
+          <div class="res"><div class="rn">${acc}%</div><div class="small">Accuracy</div></div>
+          <div class="res"><div class="rn">🔥 ${state.streak}</div><div class="small">Day streak</div></div>
+        </div>
+        ${first ? "" : `<p class="small">Practice round – good revision.</p>`}</div>
+        <div class="footer"><button class="btn full" id="next">Continue</button></div></div>`;
+      window.scrollTo(0, 0);
+      document.getElementById("next").onclick = () => location.hash = `#/s/${code}`;
+    }
+
+    step();
   }
 
-  function viewCards(v, code, c) {
-    const cards = c.flashcards;
-    let i = 0, back = false;
-    function show() {
-      const [f, b] = cards[i];
-      v.innerHTML = `<div class="muted">Card ${i + 1} of ${cards.length} · tap card to flip</div>
-        <div class="card flash ${back ? "back" : ""}" id="fc">${esc(back ? b : f)}</div>
-        <div class="row"><button class="btn ghost" id="prev">← Prev</button><button class="btn" id="nxt">Next →</button></div>`;
-      document.getElementById("fc").onclick = () => { back = !back; show(); };
-      document.getElementById("prev").onclick = () => { i = (i - 1 + cards.length) % cards.length; back = false; show(); };
-      document.getElementById("nxt").onclick = () => { i = (i + 1) % cards.length; back = false; show(); };
-    }
-    show();
+  // ---------- Exam questions ----------
+  function renderExam(code) {
+    const c = window.CONTENT[code]; if (!c) return renderHome();
+    chrome("home", "Exam questions", true);
+    app.innerHTML = `<p class="small">Try writing the answer on paper first. Then tap to see what to include.</p>` +
+      c.examQs.map((x, i) => `<details class="card"><summary><b>${i + 1}.</b> ${esc(x.q)}</summary>
+        <ul>${x.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul></details>`).join("") +
+      `<a class="btn ghost full" href="#/g/write">How to write an answer →</a>`;
   }
 
   // ---------- Student guide ----------
-  function renderStudent(openId) {
-    setNav("student", "Student Guide", false);
+  function renderStudent() {
+    chrome("student", "Student Guide", false);
     const g = window.STUDENT_GUIDE;
-    const cl = state.checklist;
-    let html = `<p class="muted">Guidelines and things every IGNOU student should know. Always confirm dates on ignou.ac.in.</p>`;
-    g.sections.forEach(s => {
-      html += `<details class="topic" id="sec-${s.id}" ${s.id === openId ? "open" : ""}>
-        <summary>${s.icon} ${esc(s.title)}</summary><div class="body">${s.html}</div></details>`;
-    });
-    html += `<div class="card"><h3>☑️ My IGNOU checklist</h3>
-      ${g.checklist.map((t, k) => `<label class="check"><input type="checkbox" data-c="${k}" ${cl[k] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>`;
-    app.innerHTML = html;
-    app.querySelectorAll("[data-c]").forEach(cb => cb.onchange = () => { cl[cb.dataset.c] = cb.checked; save(); });
-    if (openId) { const el = document.getElementById("sec-" + openId); if (el) el.scrollIntoView(); }
-  }
-
-  // ---------- Progress ----------
-  function renderProgress() {
-    setNav("progress", "My Progress", false);
-    let html = "";
-    window.SUBJECTS.forEach(s => {
-      const c = window.CONTENT[s.code];
-      if (!c) return;
-      const p = subjectProgress(s.code);
-      const q = state.quiz[s.code];
-      html += `<div class="card"><div class="code">${s.code}</div><div class="title">${esc(s.name)}</div>
-        <div class="muted">Topics: ${p}% · Best quiz: ${q != null ? q + " / " + c.quiz.length : "not taken"}</div>
-        <div class="bar"><div style="width:${p}%"></div></div></div>`;
-    });
-    const total = window.STUDENT_GUIDE.checklist.length;
-    const ticked = Object.values(state.checklist).filter(Boolean).length;
-    html += `<div class="card"><div class="title">🎓 Checklist</div><div class="muted">${ticked} of ${total} done</div>
-      <div class="bar"><div style="width:${Math.round(ticked / total * 100)}%"></div></div></div>
-      <p class="muted">Progress is saved on this phone/browser only.</p>
-      <button class="btn ghost" id="reset">Reset all progress</button>`;
-    app.innerHTML = html;
+    app.innerHTML = `<h2 class="hello">Know your IGNOU</h2><div class="grid">
+      ${g.sections.map(s => `<a class="tile" href="#/g/${s.id}"><div class="big">${s.icon}</div><div>${esc(s.title)}</div></a>`).join("")}
+      </div><div class="card"><h3>☑️ My checklist</h3>
+      ${g.checklist.map((t, k) => `<label class="check"><input type="checkbox" data-c="${k}" ${state.checklist[k] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}
+      </div><button class="btn ghost" id="reset">Reset my progress</button>`;
+    app.querySelectorAll("[data-c]").forEach(cb => cb.onchange = () => { state.checklist[cb.dataset.c] = cb.checked; save(); });
     document.getElementById("reset").onclick = () => {
-      if (confirm("Delete all saved progress on this device?")) {
-        state = { done: {}, quiz: {}, checklist: {}, dark: state.dark }; save(); renderProgress();
+      if (confirm("Delete all lessons, XP and streak on this phone?")) {
+        state = { done: {}, xp: 0, streak: 0, lastDay: "", checklist: {}, dark: state.dark }; save(); renderStudent();
       }
     };
   }
 
+  function renderGuide(id) {
+    const s = window.STUDENT_GUIDE.sections.find(x => x.id === id);
+    if (!s) return renderStudent();
+    chrome("student", s.title, true);
+    app.innerHTML = `<div class="learn-emoji center">${s.icon}</div>` +
+      s.lines.map(l => `<div class="line">${l}</div>`).join("");
+  }
+
   // ---------- router ----------
   function route() {
-    const parts = location.hash.replace(/^#\/?/, "").split("/");
-    if (parts[0] === "subject") renderSubject(parts[1], parts[2] || "learn");
-    else if (parts[0] === "student") renderStudent(parts[1]);
-    else if (parts[0] === "progress") renderProgress();
+    const [p, a, b] = location.hash.replace(/^#\/?/, "").split("/");
+    if (p === "s") renderPath(a);
+    else if (p === "l") renderLesson(a, +b);
+    else if (p === "x") renderExam(a);
+    else if (p === "student") renderStudent();
+    else if (p === "g") renderGuide(a);
     else renderHome();
   }
   window.addEventListener("hashchange", route);
