@@ -229,6 +229,7 @@ window.CONTENT["BPCC131"] = {
   // Most-asked report, counted from 7 TEE papers:
   // Dec 2022, Jun 2023, Dec 2023, Jun 2024, Jun 2025, Dec 2025, Jun 2026 (Dec 2024 not available online).
   papers: 7,
+  papersNote: "Counted from 7 past papers: Dec 2022, Jun 2023, Dec 2023, Jun 2024, Jun 2025, Dec 2025, Jun 2026 (Dec 2024 not available online). D = December, J = June.",
   repeats: [
     { t: "Define psychology + subfields / schools / as a science", n: 5, y: "D22 J23 J24 J25 D25",
       q: "Define psychology and describe its subfields. (3+7)",

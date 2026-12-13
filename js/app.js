@@ -169,15 +169,14 @@
     const c = window.CONTENT[code]; if (!c) return renderHome();
     chrome("home", "Most asked", true);
     app.innerHTML = `<h2>⭐ Most asked questions</h2>
-      <p class="small">Counted from ${c.papers} past exam papers (Dec 2022 – Jun 2026). Highest first. Tap to see what to write.</p>` +
-      c.repeats.map((r, i) => `<details class="rep">
+      <p class="small">${esc(c.papersNote)} Highest first. Tap to see what to write.</p>` +
+      c.repeats.slice().sort((a, b) => b.n - a.n).map((r, i) => `<details class="rep">
         <summary><div class="rank">${i + 1}</div><div class="grow"><div class="rt">${esc(r.t)}</div>
           <div class="dots">${"●".repeat(r.n)}<span>${"●".repeat(c.papers - r.n)}</span> <b>${r.n}/${c.papers} papers</b></div></div></summary>
         <div class="rep-body"><div class="small">Asked in: ${esc(r.y)}</div>
           <div class="sample">“${esc(r.q)}”</div>
           <div class="small"><b>Write about:</b></div><ul>${r.pts.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div></details>`).join("") +
-      `<h3 style="margin-top:24px">Asked once</h3><div class="once">${c.once.map(o => `<span>${esc(o)}</span>`).join("")}</div>
-      <p class="small">D = December, J = June, 22 = 2022. The Dec 2024 paper was not available online.</p>
+      `<h3 style="margin-top:24px">Less often</h3><div class="once">${c.once.map(o => `<span>${esc(o)}</span>`).join("")}</div>
       <a class="btn ghost full" href="#/g/write">How to write an answer →</a>`;
   }
 
