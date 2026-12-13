@@ -9,8 +9,8 @@ A simple, phone-friendly study app for these IGNOU courses (BAG / BAM):
 | BEGC132 | Selections from Indian Writing: Cultural Diversity | 2 ✅ |
 | BPYC131 | Indian Philosophy | 3 ✅ |
 | BEDSV101 | Value Education | 3 ✅ |
-| BEVAE181 | Environmental Studies | 4 |
-| BPAG171 | Disaster Management | 4 |
+| BEVAE181 | Environmental Studies | 4 ✅ |
+| BPAG171 | Disaster Management | 4 ✅ |
 
 ## Features
 - **Duolingo-style path** – short lessons, one simple idea per screen, quick questions after
@@ -25,7 +25,7 @@ A simple, phone-friendly study app for these IGNOU courses (BAG / BAM):
 Open `index.html` in a browser, or turn on GitHub Pages:
 Settings → Pages → Source: `main` branch, `/ (root)`.
 
-## Adding a subject (next stages)
+## Adding a subject
 1. Create `js/data/<code>.js` filling `window.CONTENT["<CODE>"]` with `emoji`, `exam`, `lessons` (steps) and `examQs` – copy the shape of `bpcc131.js`.
 2. Add a `<script>` line for it in `index.html`.
 
