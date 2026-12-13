@@ -7,8 +7,8 @@ A simple, phone-friendly study app for these IGNOU courses (BAG / BAM):
 | BPCC131 | Foundations of Psychology | 1 ✅ |
 | BEGC131 | Individual and Society | 2 ✅ |
 | BEGC132 | Selections from Indian Writing: Cultural Diversity | 2 ✅ |
-| BPYC131 | Indian Philosophy | 3 |
-| BEDSV101 | Value Education | 3 |
+| BPYC131 | Indian Philosophy | 3 ✅ |
+| BEDSV101 | Value Education | 3 ✅ |
 | BEVAE181 | Environmental Studies | 4 |
 | BPAG171 | Disaster Management | 4 |
 
